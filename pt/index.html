@@ -13,9 +13,49 @@
 body{margin:0;background:#FFFFFF}
 a{color:#000000;text-decoration:none}a:hover{color:#555555}
 .inv a{color:#FFFFFF}.inv a:hover{color:#BDBDBD}
+html{scroll-behavior:smooth}
+a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s ease,opacity .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark:hover{background:#262626 !important}
+.btn-light:hover{background:#000000 !important;color:#FFFFFF !important}
+.inv .btn-light:hover{background:#FFFFFF !important;color:#000000 !important}
+.svc{transition:background-color .35s ease}
+.svc:hover{background:#F4F4F4}
+.step{transition:transform .35s ease}
+.step:hover{transform:translateY(-4px)}
+.pcol{transition:transform .35s ease,box-shadow .35s ease}
+.pcol:hover{transform:translateY(-4px)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in.d1{animation-delay:.05s}.hero-in.d2{animation-delay:.2s}.hero-in.d3{animation-delay:.38s}.hero-in.d4{animation-delay:.55s}
+html.js-reveal .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js-reveal .reveal.in{opacity:1;transform:none}
+html.js-reveal .reveal.s1{transition-delay:.1s}html.js-reveal .reveal.s2{transition-delay:.2s}html.js-reveal .reveal.s3{transition-delay:.3s}html.js-reveal .reveal.s4{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html.js-reveal .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width: 1024px){
+  .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .sec{padding-top:96px !important;padding-bottom:96px !important}
+}
 @media (max-width: 960px){
   .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+.nav-wrap{position:relative}
+.nav-toggle{position:absolute;opacity:0;width:44px;height:44px;margin:0;right:20px;top:50%;transform:translateY(-50%);cursor:pointer;z-index:3;display:none}
+.nav-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.nav-burger span{display:block;width:22px;height:2px;background:#000;position:relative;transition:background .2s}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:#000;transition:transform .25s ease,top .25s ease}
+.nav-burger span::before{top:-7px}.nav-burger span::after{top:7px}
+.nav-toggle:checked ~ .nav-burger span{background:transparent}
+.nav-toggle:checked ~ .nav-burger span::before{top:0;transform:rotate(45deg)}
+.nav-toggle:checked ~ .nav-burger span::after{top:0;transform:rotate(-45deg)}
+@media (max-width: 760px){
+  .nav-toggle,.nav-burger{display:flex}
+  .nav-links{display:none !important;position:absolute;left:0;right:0;top:100%;flex-direction:column !important;align-items:stretch !important;gap:0 !important;background:#FFFFFF;border-bottom:1px solid #000000;padding:8px 20px 20px !important;z-index:2}
+  .nav-toggle:checked ~ .nav-links{display:flex !important;animation:rise .3s ease both}
+  .nav-links > a{padding:16px 0 !important;border-top:1px solid #E5E5E5;font-size:13px !important}
+  .nav-links > a.btn{margin-top:12px;border:1px solid #000000 !important;justify-content:center;display:flex;background:#000000;color:#FFFFFF}
+  .nav-links > span{padding:16px 0 !important;border-top:1px solid #E5E5E5}
 }
 @media (max-width: 640px){
   .pad{padding-left:20px !important;padding-right:20px !important}
@@ -33,17 +73,19 @@ a{color:#000000;text-decoration:none}a:hover{color:#555555}
 
   <!-- NAV -->
   <header style="border-bottom: 1px solid #E5E5E5">
-    <nav class="pad" style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+    <nav class="pad nav-wrap" style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
       <a href="#top" style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1">
         <span style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 30px; letter-spacing: -0.01em; color: #000000">Deploy It</span>
         <span style="font-size: 8px; letter-spacing: 0.5em; text-transform: uppercase; margin-right: -0.5em; margin-top: 4px; color: #000000">Consulting</span>
       </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
       <div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 36px; font-size: 13px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase">
         <a href="#services" style="padding: 12px 0">Serviços</a>
         <a href="#approach" style="padding: 12px 0">Método</a>
         <a href="#about" style="padding: 12px 0">Sobre</a>
         <a href="#paths" style="padding: 12px 0">Compare</a>
-        <a href="#contact" style="padding: 12px 0; border: 1px solid #000000; padding: 12px 22px">Agendar reunião</a>
+        <a href="#contact" class="btn btn-light" style="padding: 12px 0; border: 1px solid #000000; padding: 12px 22px">Agendar reunião</a>
         <span style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 0"><a href="/" style="color: #6B6B6B">EN</a><span aria-hidden="true" style="color: #BDBDBD">/</span><a href="/pt/" style="font-weight: 500; color: #000000">PT</a></span>
       </div>
     </nav>
@@ -51,49 +93,49 @@ a{color:#000000;text-decoration:none}a:hover{color:#555555}
 
   <!-- HERO -->
   <section id="top" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 140px 32px 120px; display: flex; flex-direction: column; gap: 36px">
-    <p style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: #6B6B6B">Consultoria em operações e estratégia, Nova York</p>
-    <h1 style="margin: 0; max-width: 1000px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(40px, 7vw, 96px); line-height: 1.04; letter-spacing: -0.02em">Não apenas aconselhamos.<br>Nós implementamos.</h1>
-    <p class="hero-sub" style="margin: 0; max-width: 620px; font-size: 19px; line-height: 1.65">Quando o seu negócio tem uma necessidade, nós a colocamos em prática. Desenhamos os processos, cortamos o que é só ocupação e ficamos até a nova forma de trabalhar rodar sem você precisar estar na operação.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px">
-      <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 34px; background: #000000; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Agende a sua reunião estratégica gratuita</a>
-      <a href="#services" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 34px; border: 1px solid #000000; color: #000000; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">O que fazemos</a>
+    <p class="hero-in d1" style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: #6B6B6B">Consultoria em operações e estratégia, Nova York</p>
+    <h1 class="hero-in d2" style="margin: 0; max-width: 1000px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(40px, 7vw, 96px); line-height: 1.04; letter-spacing: -0.02em">Não apenas aconselhamos.<br>Nós implementamos.</h1>
+    <p class="hero-sub hero-in d3" style="margin: 0; max-width: 620px; font-size: 19px; line-height: 1.65">Quando o seu negócio tem uma necessidade, nós a colocamos em prática. Desenhamos os processos, cortamos o que é só ocupação e ficamos até a nova forma de trabalhar rodar sem você precisar estar na operação.</p>
+    <div class="hero-in d4" style="display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px">
+      <a href="#contact" class="btn btn-dark" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 34px; background: #000000; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Agende a sua reunião estratégica gratuita</a>
+      <a href="#services" class="btn btn-light" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 34px; border: 1px solid #000000; color: #000000; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">O que fazemos</a>
     </div>
   </section>
 
   <!-- STATEMENT BAND -->
   <section style="background: #000000; color: #FFFFFF">
     <div class="g12 pad sec" style="max-width: 1240px; margin: 0 auto; padding: 110px 32px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start">
-      <p style="grid-column: 1 / span 12; margin: 0; max-width: 980px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.2; letter-spacing: -0.01em">A maioria das empresas não tem um problema de objetivo. Tem um problema de estratégia e execução. A Deploy It existe para fechar essa lacuna.</p>
+      <p class="reveal" style="grid-column: 1 / span 12; margin: 0; max-width: 980px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.2; letter-spacing: -0.01em">A maioria das empresas não tem um problema de objetivo. Tem um problema de estratégia e execução. A Deploy It existe para fechar essa lacuna.</p>
     </div>
   </section>
 
   <!-- SERVICES -->
   <section id="services" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 130px 32px 110px; display: flex; flex-direction: column; gap: 64px">
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
-      <div style="display: flex; flex-direction: column; gap: 18px">
+      <div class="reveal" style="display: flex; flex-direction: column; gap: 18px">
         <p style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: #6B6B6B">O que fazemos</p>
         <h2 class="h2" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.1; letter-spacing: -0.015em">Quatro formas de tornar<br>a operação mais enxuta.</h2>
       </div>
-      <p style="margin: 0; max-width: 420px; font-size: 16px; color: #6B6B6B">Todo projeto é definido em torno de um resultado mensurável. Nada de apresentações que ficam na gaveta. Apenas sistemas que são usados.</p>
+      <p class="reveal s1" style="margin: 0; max-width: 420px; font-size: 16px; color: #6B6B6B">Todo projeto é definido em torno de um resultado mensurável. Nada de apresentações que ficam na gaveta. Apenas sistemas que são usados.</p>
     </div>
 
     <div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid #000000; border-left: 1px solid #000000">
-      <article class="card" style="padding: 48px 40px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+      <article class="card svc reveal s1" style="padding: 48px 40px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; display: flex; flex-direction: column; gap: 20px; min-width: 0">
         <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 15px; color: #6B6B6B">01</span>
         <h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.15">Desenho e implementação de processos</h3>
         <p style="margin: 0; font-size: 16px">Mapeamos como o trabalho realmente acontece hoje, redesenhamos para eliminar atritos e criamos os POPs, checklists e passagens de bastão que o tornam repetível. Depois implementamos com a sua equipe.</p>
       </article>
-      <article class="card" style="padding: 48px 40px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+      <article class="card svc reveal s2" style="padding: 48px 40px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; display: flex; flex-direction: column; gap: 20px; min-width: 0">
         <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 15px; color: #6B6B6B">02</span>
         <h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.15">Redução de custos</h3>
         <p style="margin: 0; font-size: 16px">Uma revisão linha a linha de onde o dinheiro vaza: ferramentas redundantes, mão de obra subutilizada, contratos ruins com fornecedores, trabalho feito duas vezes. Cortamos o que não se paga e protegemos o que gera receita.</p>
       </article>
-      <article class="card" style="padding: 48px 40px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+      <article class="card svc reveal s3" style="padding: 48px 40px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; display: flex; flex-direction: column; gap: 20px; min-width: 0">
         <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 15px; color: #6B6B6B">03</span>
         <h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.15">Estratégia operacional</h3>
         <p style="margin: 0; font-size: 16px">Prioridades claras, um plano realista e os KPIs para acompanhá-lo. Ajudamos donos de empresas a decidir o que parar, o que escalar e em que ordem, para que o crescimento não atropele a operação. Mantemos tudo simples e fácil de implementar, e cortamos qualquer trabalho que não gere retorno.</p>
       </article>
-      <article class="card" style="padding: 48px 40px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+      <article class="card svc reveal s4" style="padding: 48px 40px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; display: flex; flex-direction: column; gap: 20px; min-width: 0">
         <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 15px; color: #6B6B6B">04</span>
         <h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.15">Equipes e sistemas</h3>
         <p style="margin: 0; font-size: 16px">Funções, scorecards, treinamento e as ferramentas que conectam tudo. Construímos a estrutura que permite ao negócio funcionar sem o dono em cada decisão.</p>
@@ -104,27 +146,27 @@ a{color:#000000;text-decoration:none}a:hover{color:#555555}
   <!-- APPROACH -->
   <section id="approach" class="inv" style="background: #000000; color: #FFFFFF">
     <div class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 64px">
-      <div style="display: flex; flex-direction: column; gap: 18px">
+      <div class="reveal" style="display: flex; flex-direction: column; gap: 18px">
         <p style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: #BDBDBD">Como trabalhamos</p>
         <h2 class="h2" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.1; letter-spacing: -0.015em">Diagnosticar. Desenhar. Implementar. Sustentar.</h2>
       </div>
       <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px">
-        <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
+        <div class="step reveal s1" style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
           <span style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1">01</span>
           <h3 style="margin: 0; font-size: 15px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Diagnosticar</h3>
           <p style="margin: 0; font-size: 15px; color: #BDBDBD">Começa com um Diagnóstico Operacional gratuito. Você nos mostra como o negócio funciona hoje; nós dizemos onde está a restrição real e o que resolver primeiro.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
+        <div class="step reveal s2" style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
           <span style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1">02</span>
           <h3 style="margin: 0; font-size: 15px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Desenhar</h3>
           <p style="margin: 0; font-size: 15px; color: #BDBDBD">Se fizer sentido para os dois lados, enviamos escopo e preço fixo. Depois, um plano com responsáveis, prazos e uma meta numérica, simples o bastante para todos executarem.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
+        <div class="step reveal s3" style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
           <span style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1">03</span>
           <h3 style="margin: 0; font-size: 15px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Implementar</h3>
           <p style="margin: 0; font-size: 15px; color: #BDBDBD">Colocamos em prática junto com a sua equipe: treinamento, ferramentas e as primeiras semanas de uso real.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
+        <div class="step reveal s4" style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
           <span style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1">04</span>
           <h3 style="margin: 0; font-size: 15px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Sustentar</h3>
           <p style="margin: 0; font-size: 15px; color: #BDBDBD">Todo mês você recebe um número que diz se está funcionando: horas que você passou dentro da operação, custo eliminado ou processos rodando sem você. Ficamos até os ganhos se manterem sozinhos.</p>
@@ -136,28 +178,28 @@ a{color:#000000;text-decoration:none}a:hover{color:#555555}
   <!-- OTHER PATHS -->
   <section id="paths" style="border-top: 1px solid #E5E5E5">
     <div class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 56px">
-      <div style="display: flex; flex-direction: column; gap: 18px">
+      <div class="reveal" style="display: flex; flex-direction: column; gap: 18px">
         <p style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: #6B6B6B">Se você já pensou em outro caminho</p>
         <h2 class="h2" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.1; letter-spacing: -0.015em">Quatro formas de consertar uma operação. A comparação honesta.</h2>
       </div>
       <div class="g5" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px">
-        <div style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #000000;  min-width: 0">
+        <div class="pcol reveal s1" style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #000000;  min-width: 0">
           <h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Fazer sozinho</h3>
           <p style="margin: 0; font-size: 15px; color: #6B6B6B">Pode funcionar, se você tiver tempo. A maioria dos donos não tem, porque eles são a operação.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #000000;  min-width: 0">
+        <div class="pcol reveal s2" style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #000000;  min-width: 0">
           <h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Contratar um gerente de operações</h3>
           <p style="margin: 0; font-size: 15px; color: #6B6B6B">Um bom gerente custa um salário inteiro e ainda precisa de alguém que desenhe o sistema que ele vai rodar.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #000000;  min-width: 0">
+        <div class="pcol reveal s3" style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #000000;  min-width: 0">
           <h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Uma consultoria tradicional</h3>
           <p style="margin: 0; font-size: 15px; color: #6B6B6B">Entrega um diagnóstico e um plano. Você fica com a implementação, com a mesma equipe e a mesma semana.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #000000;  min-width: 0">
+        <div class="pcol reveal s4" style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #000000;  min-width: 0">
           <h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Só um software</h3>
           <p style="margin: 0; font-size: 15px; color: #6B6B6B">Uma ferramenta organiza um trabalho que já está bem desenhado. Ela não desenha o trabalho por você.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #FFFFFF; background: #000000; color: #FFFFFF; min-width: 0">
+        <div class="pcol reveal s4" style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-top: 2px solid #FFFFFF; background: #000000; color: #FFFFFF; min-width: 0">
           <h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Deploy It</h3>
           <p style="margin: 0; font-size: 15px; color: #BDBDBD">Diagnosticamos, desenhamos e implementamos dentro da sua empresa, com a sua equipe, até rodar sem você. Preço fixo, sem participação nos seus resultados.</p>
         </div>
@@ -168,16 +210,16 @@ a{color:#000000;text-decoration:none}a:hover{color:#555555}
   <!-- FIT -->
   <section id="fit" class="inv" style="background: #000000; color: #FFFFFF">
     <div class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 56px">
-      <div style="display: flex; flex-direction: column; gap: 18px">
+      <div class="reveal" style="display: flex; flex-direction: column; gap: 18px">
         <p style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: #BDBDBD">Para quem é</p>
         <h2 class="h2" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.1; letter-spacing: -0.015em">Trabalhamos melhor com um certo tipo de dono.</h2>
       </div>
       <div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
-        <div style="display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
+        <div class="reveal" style="display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 2px solid #FFFFFF; min-width: 0">
           <h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Faz sentido</h3>
           <ul style="margin: 0; padding: 0 0 0 20px; font-size: 16px; display: flex; flex-direction: column; gap: 10px"><li>Um negócio que já vende e já tem equipe</li><li>Um dono que quer sair do dia a dia, não da empresa</li><li>Alguém disposto a mudar a forma como as coisas são feitas, inclusive os próprios hábitos</li><li>Serviços, consumo e ativos reais, nos Estados Unidos ou no Brasil</li></ul>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 2px solid #6B6B6B; min-width: 0">
+        <div class="reveal s2" style="display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 2px solid #6B6B6B; min-width: 0">
           <h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #BDBDBD">Provavelmente não faz sentido</h3>
           <ul style="margin: 0; padding: 0 0 0 20px; font-size: 16px; color: #BDBDBD; display: flex; flex-direction: column; gap: 10px"><li>Uma empresa que ainda está descobrindo o que vende</li><li>Um dono que quer um relatório, não uma mudança</li><li>Um negócio que precisa mais de leads do que de operação</li><li>Quem procura uma solução rápida antes do próximo trimestre</li></ul>
         </div>
@@ -187,11 +229,11 @@ a{color:#000000;text-decoration:none}a:hover{color:#555555}
 
   <!-- ABOUT -->
   <section id="about" class="g12 pad sec" style="max-width: 1240px; margin: 0 auto; padding: 130px 32px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: start">
-    <div style="grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+    <div class="reveal" style="grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 18px; min-width: 0">
       <p style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: #6B6B6B">Quem somos</p>
       <h2 class="h2" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.1; letter-spacing: -0.015em">Operadores primeiro. Consultores depois.</h2>
     </div>
-    <div style="grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px; font-size: 17px; min-width: 0">
+    <div class="reveal s1" style="grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px; font-size: 17px; min-width: 0">
       <p style="margin: 0">A Deploy It foi criada por quem já tocou empresas de serviço no dia a dia: contratação, escalas, margens, cliente ligando às 7 da manhã. Sabemos a diferença entre um plano que parece bom no papel e um plano que funciona na segunda-feira de manhã.</p>
       <p style="margin: 0">Por isso não entregamos um relatório e vamos embora. Desenhamos o sistema, implementamos com a sua equipe e medimos até ele se sustentar.</p>
     </div>
@@ -199,11 +241,11 @@ a{color:#000000;text-decoration:none}a:hover{color:#555555}
 
   <!-- CTA -->
   <section id="contact" style="border-top: 1px solid #E5E5E5">
-    <div class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 140px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px">
+    <div class="pad sec reveal" style="max-width: 1240px; margin: 0 auto; padding: 140px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px">
       <p style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: #6B6B6B">Próximo passo</p>
       <h2 class="h2" style="margin: 0; max-width: 820px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.02em">Comece com uma reunião estratégica.</h2>
       <p style="margin: 0; max-width: 560px; font-size: 17px; color: #6B6B6B">Uma conversa de 45 minutos com a nossa equipe. Você nos mostra o negócio, nós dizemos onde está a oportunidade e se somos a parceria certa. Sem compromisso.</p>
-      <a href="mailto:hello@deployitconsulting.com?subject=Strategic%20meeting" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 40px; background: #000000; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Agende a sua reunião estratégica gratuita</a>
+      <a href="mailto:hello@deployitconsulting.com?subject=Strategic%20meeting" class="btn btn-dark" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 40px; background: #000000; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">Agende a sua reunião estratégica gratuita</a>
       <p style="margin: 0; max-width: 560px; font-size: 14px; color: #6B6B6B">Os projetos têm preço fixo, definido depois do diagnóstico. Não ficamos com parte dos seus resultados.</p>
     </div>
   </section>
@@ -225,5 +267,8 @@ a{color:#000000;text-decoration:none}a:hover{color:#555555}
   </footer>
 
 </div>
+<script>
+(function(){try{var d=document;d.documentElement.classList.add('js-reveal');var els=d.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});els.forEach(function(e){io.observe(e)});var t=d.getElementById('nav-toggle');if(t){d.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){t.checked=false})})}}catch(e){}})();
+</script>
 </body>
 </html>
