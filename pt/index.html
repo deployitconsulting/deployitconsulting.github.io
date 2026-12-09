@@ -39,13 +39,6 @@ section[id]{scroll-margin-top:72px}
 .scroll-line{display:block;width:56px;height:1px;background:#E5E5E5;position:relative;overflow:hidden}
 .scroll-line::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:1px;background:#000;animation:sweep 2.4s cubic-bezier(.7,0,.3,1) infinite}
 @keyframes sweep{to{left:100%}}
-.marquee{border-top:1px solid #000;overflow:hidden;background:#FFFFFF}
-.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
-.marquee:hover .mq-track{animation-play-state:paused}
-.mq-group{display:flex;align-items:center;gap:48px;padding:24px 48px 24px 0}
-.mq-item{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:28px;line-height:1;white-space:nowrap;color:#000}
-.mq-dot{width:8px;height:8px;background:#000;flex:none}
-@keyframes mq{to{transform:translateX(-50%)}}
 html.js-reveal .stmt .w{opacity:.2;transition:opacity .45s ease}
 html.js-reveal .stmt .w.on{opacity:1}
 html.js-reveal .reveal h2{clip-path:inset(-10% -5% 100% -5%);transform:translateY(24px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) .1s,transform 1.1s cubic-bezier(.2,.8,.2,1) .1s}
@@ -97,9 +90,7 @@ html.js-reveal .reveal.s1{transition-delay:.1s}html.js-reveal .reveal.s2{transit
   .nav-links > span{padding:16px 0 !important;border-top:1px solid #E5E5E5}
 }
 @media (max-width: 640px){
-  .mq-item{font-size:20px}
-  .mq-group{gap:32px;padding:18px 32px 18px 0}
-  .scroll-cue{display:none}
+      .scroll-cue{display:none}
   .pad{padding-left:20px !important;padding-right:20px !important}
   .sec{padding-top:80px !important;padding-bottom:80px !important}
   .g2,.g4,.g5{grid-template-columns:minmax(0,1fr) !important}
@@ -144,28 +135,6 @@ html.js-reveal .reveal.s1{transition-delay:.1s}html.js-reveal .reveal.s2{transit
       <a href="#services" class="btn btn-light" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 34px; border: 1px solid #000000; color: #000000; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">O que fazemos</a>
     </div>
     <div class="scroll-cue hero-in d5" aria-hidden="true"><span class="scroll-line"></span><span>Role</span></div>
-  </section>
-
-  <!-- MARQUEE -->
-  <section class="marquee" aria-label="O que fazemos">
-    <div class="mq-track">
-      <div class="mq-group">
-        <span class="mq-item">Desenho de processos</span><span class="mq-dot"></span>
-        <span class="mq-item">Redução de custos</span><span class="mq-dot"></span>
-        <span class="mq-item">Estratégia operacional</span><span class="mq-dot"></span>
-        <span class="mq-item">Equipes e sistemas</span><span class="mq-dot"></span>
-        <span class="mq-item">Implementação</span><span class="mq-dot"></span>
-        <span class="mq-item">Resultados mensuráveis</span><span class="mq-dot"></span>
-      </div>
-      <div class="mq-group" aria-hidden="true">
-        <span class="mq-item">Desenho de processos</span><span class="mq-dot"></span>
-        <span class="mq-item">Redução de custos</span><span class="mq-dot"></span>
-        <span class="mq-item">Estratégia operacional</span><span class="mq-dot"></span>
-        <span class="mq-item">Equipes e sistemas</span><span class="mq-dot"></span>
-        <span class="mq-item">Implementação</span><span class="mq-dot"></span>
-        <span class="mq-item">Resultados mensuráveis</span><span class="mq-dot"></span>
-      </div>
-    </div>
   </section>
 
   <!-- STATEMENT BAND -->
